@@ -1,0 +1,37 @@
+name: Bug Report
+description: Report a bug in K.A.R.E.N. Mobile (Android)
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Do **not** include passwords, pairing tokens, private keys, or personal data.
+  - type: input
+    id: app_version
+    attributes:
+      label: App Version
+      placeholder: e.g. 0.1.0-phase9.7 (versionCode 1)
+    validations:
+      required: true
+  - type: input
+    id: android_version
+    attributes:
+      label: Android Version & Device Model
+      placeholder: e.g. Android 14, Pixel / Galaxy
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+        3. See error ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true

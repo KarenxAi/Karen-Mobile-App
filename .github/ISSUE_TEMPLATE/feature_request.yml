@@ -1,0 +1,17 @@
+name: Feature Request
+description: Suggest an improvement for K.A.R.E.N. Mobile (Android)
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Description
+      placeholder: Describe what you would like to improve and why.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+    validations:
+      required: false
