@@ -2,12 +2,7 @@
 
 Official public distribution repository for the **K.A.R.E.N. Mobile** Android companion app (*Kinetic Artificial Responsive Efty's Network*).
 
-> **Release Status:** The first verified GitHub Release (**Beta / Pre-release**) is **pending** GitHub Actions CI verification and physical-device smoke testing.
-> Once published, the direct APK download and SHA-256 checksum will appear on the [GitHub Releases](https://github.com/KarenxAi/Karen-Mobile-App/releases) page.
->
-> **Known Media Limitations (Current Build):**
-> - Native Android WebRTC `PeerConnection` is **not** yet integrated; streaming uses TLS-pinned WSS fallbacks, which are not equivalent to native WebRTC.
-> - Desktop host live audio capture is **not** yet wired; the backend audio track currently emits silence frames rather than live microphone/loopback audio.
+[![Download K.A.R.E.N. Mobile APK](https://img.shields.io/badge/Download%20v0.2.0%20APK-Releases-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/KarenxAi/Karen-Mobile-App/releases/latest)
 
 ---
 
@@ -16,56 +11,57 @@ Official public distribution repository for the **K.A.R.E.N. Mobile** Android co
 ### What is K.A.R.E.N.?
 **K.A.R.E.N.** is a Windows personal AI assistant focused on local control, privacy, and secure LAN connectivity with its companion Android app. No cloud relay or Firebase backend is required to connect your phone and PC.
 
-### What the Android Companion App Currently Does
-- **Secure LAN Pairing:** Pair with your Windows PC via QR code (`karen://`, `KRN-`, JSON) or manual private IPv4 with strict TLS certificate fingerprint pinning.
-- **Dashboard & Monitoring:** Live telemetry (CPU, RAM, LAN throughput, uptime) and session security activity.
-- **Remote PC Control:** Touchpad mouse, keyboard input, hotkeys, and landscape gamepad layout.
-- **Screen, Webcam & Audio Interfaces:** TLS-pinned WSS media fallbacks (`screen/stream`, `webcam/stream`, `audio/stream`) — see Known Limitations above.
-- **File Transfer & Approvals:** Allowlisted file browsing/transfer, task viewing, foreground/background approval prompts, allowlisted system controls, and Emergency Stop.
-- **Customization & Updates:** 14 Google AI Studio Compose screens, 6 theme presets, and HTTPS-verified in-app update checking via `AndroidUpdateManager`.
+### Features
+- **Secure LAN Pairing:** Pair with your Windows PC via QR code (`karen://`, `KRN-`, JSON) or manual private IPv4 with strict constant-time TLS certificate fingerprint pinning.
+- **Real-Time Assistant & Dialogue Stream:** Send messages directly into Desktop Dialogue Stream with instant SSE delivery, shared conversation history, and Orb voice (`AudioRecord` PCM16 → Desktop STT → female-only TTS WAV playback).
+- **Remote Keyboard (EN, Bangla, Conjuncts & Emoji):** Live character streaming with Unicode codepoint Backspace diffing, `JSONObject`/`JSONArray` WebSocket escaping, serialized HTTP fallback, `ImeAction.Send`, and Enter-only submission without duplicating live drafts.
+- **Mousepad, Gyro Air-Mouse & Xbox Gamepad:** Smooth touchpad with strict 2-finger V+H scroll, double-click, and long-press; fused `GAME_ROTATION_VECTOR` air-mouse; Xbox Gamepad (`BACK`/`START`/`HOME`) with drag-edit layout persistence.
+- **Bidirectional File Sharing & Clipboard:** Browse Windows `Downloads` and Android `Downloads/K.A.R.E.N.` with multi-file chunked transfers, SHA-256 verification, pause/resume/cancel, and Win32 Unicode/Bangla clipboard sync with secret filtering.
+- **Monitoring, Security & Approvals:** Live CPU/RAM/LAN telemetry, approval-gated power controls, Emergency Stop, permission/activity logs, 14 authentic Google AI Studio Compose screens, 6 theme presets, and HTTPS-verified in-app updates.
 
-### Supported Android Version & App Identity
+### Supported Android Version & Latest Release
 | Property | Value |
 | --- | --- |
 | Package ID | `com.efty.karen.mobile` |
+| Latest Release | **`v0.2.0`** (`versionCode = 8`) |
+| APK Size | `82,407,206` bytes |
+| APK SHA-256 | `4851bfa44cc66704a426101c5ec7c91c987c71b518fcbeb68472841751483f20` |
 | Minimum Android | Android 8.0 Oreo (`minSdk = 26`) |
 | Target Android | Android 15 (`targetSdk = 35`) |
-| Current Prepared Build | `0.1.0-phase9.7` (`versionCode = 1`, Pre-release / Pending CI) |
 | Official Releases | https://github.com/KarenxAi/Karen-Mobile-App/releases |
 | Production Certificate SHA-256 | `A2:56:A6:1C:04:22:E5:A0:E4:B3:77:15:E7:80:BA:A2:50:75:0B:DD:88:F3:E8:83:57:73:51:00:94:FE:1A:C7` |
 
-*(No fabricated screenshots are published. Authentic screenshots will be added after capture on a physical Android device.)*
+### Download & Install
+No Git, GitHub login, or Android Studio is required.
+1. Open [Releases](https://github.com/KarenxAi/Karen-Mobile-App/releases/latest) and download **`karen-mobile-v0.2.0.apk`** and **`karen-mobile-v0.2.0.apk.sha256`**.
+2. Optionally verify the SHA-256 checksum (`4851bfa44cc66704a426101c5ec7c91c987c71b518fcbeb68472841751483f20`).
+3. Tap the APK in your Android file manager.
+4. Enable **Allow from this source** if prompted, then tap **Install**.
+5. Open **K.A.R.E.N.** and scan the QR code from Desktop **Settings → Mobile Connect**.
 
-### Download & Install (Quick Summary)
-You do **not** need Git, GitHub login, or Android Studio to install K.A.R.E.N. Mobile.
-1. Open the [Releases](https://github.com/KarenxAi/Karen-Mobile-App/releases) page and download the official `.apk` and `.sha256` checksum files.
-2. Verify the SHA-256 checksum (optional but recommended).
-3. Tap the `.apk` file in your Android file manager.
-4. When Android asks, enable **Allow from this source** for that browser/file manager.
-5. Confirm installation manually and open **K.A.R.E.N.** to pair with your PC.
+Full guide: **[INSTALL.md](INSTALL.md)** | Security policy: **[SECURITY.md](SECURITY.md)** | Changes: **[CHANGELOG.md](CHANGELOG.md)**
 
-Full step-by-step guide: **[INSTALL.md](INSTALL.md)**
+### Upgrading Without Losing Data
+Use **Menu → App Update → Check for Updates** or install the newer official APK directly **over** your existing app. In-place upgrades preserve pairing and settings when signed by the same production certificate (`A2:56:A6:...:1A:C7`).
 
-### Upgrading
-Download the newer official APK (or use **Menu → App Update → Check for Updates** inside the app) and install it **over** the existing app. In-place upgrades preserve your app data when signed by the same production certificate. See **[INSTALL.md](INSTALL.md#upgrading-without-losing-app-data)** for signature-mismatch guidance.
+### Permissions & Privacy
+- Local LAN communication only; zero cloud relay, zero analytics SDKs, zero embedded API keys.
+- `allowBackup="false"`, `usesCleartextTraffic="false"`, `FileProvider` `exported="false"`, `NEARBY_WIFI_DEVICES` (`neverForLocation`).
+- `CAMERA`, `RECORD_AUDIO`, and `POST_NOTIFICATIONS` are requested only when you use QR/webcam, microphone/voice, or background approval notifications.
+- Android Keystore AES-256-GCM token storage; strict leaf-certificate TLS pinning.
 
-### Security & Privacy
-- Local LAN communication only; TLS certificate fingerprint pinning enforced.
-- Android Keystore AES-256-GCM token storage; `allowBackup="false"` and `usesCleartextTraffic="false"`.
-- In-app updates enforce HTTPS-only downloads, SHA-256 checksum matching, package identity, and signing-certificate continuity.
-- Never installs silently — Android's official installer always asks for your confirmation.
-
-See **[SECURITY.md](SECURITY.md)**.
+### Known Desktop Host Prerequisites
+- System-wide Windows **"K.A.R.E.N. Phone Camera"** requires one-time Administrator COM registration of the native Media Foundation virtual camera DLL (and trusted code signing for production Windows distribution).
+- System-wide Windows **"K.A.R.E.N. Phone Microphone"** requires enabling `Microphone (Voicemod Virtual Audio Device (WDM))` in Windows Sound Settings or installing signed **VB-CABLE**.
+- Windows Firewall Private-profile rules (TCP `8443`, UDP `48443`) are required on the PC for LAN discovery and pairing.
 
 ### Troubleshooting
-- **App not installed:** Confirm Android 8.0+, sufficient storage, and that you did not previously install a debug build with a different key.
-- **Blocked by Play Protect / unknown source:** Enable **Allow from this source** only for your trusted browser/file manager, and always verify the official source & SHA-256 checksum first.
-- **QR pairing fails:** Confirm phone and PC are on the same reachable local network (no guest Wi-Fi isolation), refresh the QR code on desktop, and allow **Camera** permission when prompted.
-- **Update check fails:** Draft and prerelease builds are ignored on the stable channel; wait for a published official release.
+- **App not installed:** Ensure Android 8.0+, sufficient free storage, and no conflicting debug-key build installed.
+- **QR / LAN connection fails:** Confirm phone and PC are on the same private Wi-Fi/LAN (not guest/isolated Wi-Fi) and PC firewall permits Private-profile TCP `8443` / UDP `48443`.
+- **Update check fails:** Stable channel ignores draft/prerelease entries; retry on an active internet connection.
 
-### Official Source Repository
-Source development repository: `fsefty/karen-source` (private source repository).  
-This public repository (`KarenxAi/Karen-Mobile-App`) hosts official documentation, release notes, checksums, and signed Android APK releases only.
+### Source Repository
+Development source is maintained privately in `fsefty/karen-source`. This repository (`KarenxAi/Karen-Mobile-App`) hosts official public documentation, checksums, release notes, and signed APK releases only.
 
 ---
 
@@ -74,28 +70,13 @@ This public repository (`KarenxAi/Karen-Mobile-App`) hosts official documentatio
 ### K.A.R.E.N. কী?
 **K.A.R.E.N.** (*Kinetic Artificial Responsive Efty's Network*) হলো Windows কম্পিউটারের জন্য তৈরি একটি ব্যক্তিগত AI অ্যাসিস্ট্যান্ট, যা কোনো ক্লাউড রিলে ছাড়াই আপনার লোকাল নেটওয়ার্কে (LAN) নিরাপদভাবে Android ফোনের সাথে যুক্ত হয়।
 
-### Android App কী কাজে ব্যবহার হয়?
-- **নিরাপদ পেয়ারিং:** Windows PC-এর QR কোড স্ক্যান করে বা প্রাইভেট IP দিয়ে TLS ফিঙ্গারপ্রিন্ট যাচাইয়ের মাধ্যমে সংযুক্ত হওয়া।
-- **সিস্টেম মনিটরিং:** CPU, RAM, নেটওয়ার্ক স্পিড এবং সিকিউরিটি লগ দেখা।
-- **রিমোট কন্ট্রোল:** মাউস, কীবোর্ড, শর্টকাট ও গেমপ্যাড দিয়ে PC নিয়ন্ত্রণ।
-- **ফাইল ও টাস্ক:** অনুমোদিত ফাইল ট্রান্সফার, টাস্ক/অ্যাপ্রুভাল দেখা, সিস্টেম কন্ট্রোল এবং **Emergency Stop**।
-- **থিম ও আপডেট:** ১৪টি আসল স্ক্রিন, ৬টি থিম এবং নিরাপদ ইন-অ্যাপ আপডেট চেক।
-
-*(বর্তমান সীমাবদ্ধতা: Native Android WebRTC `PeerConnection` এবং ডেস্কটপ লাইভ অডিও ক্যাপচার এখনো সম্পূর্ণ যুক্ত হয়নি। বিস্তারিত **[RELEASE_NOTES.md](RELEASE_NOTES.md)**-এ দেখুন।)*
-
 ### কীভাবে APK ডাউনলোড ও ইনস্টল করবেন?
-1. [GitHub Releases](https://github.com/KarenxAi/Karen-Mobile-App/releases) পেজ থেকে সর্বশেষ অফিসিয়াল `.apk` এবং `.sha256` ফাইল ডাউনলোড করুন (কোনো GitHub লগইন বা Android Studio লাগবে না)।
-2. আপনার Android ফাইল ম্যানেজার থেকে `.apk` ফাইলটিতে ট্যাপ করুন।
-3. Android যদি *"Allow from this source"* অনুমতি চায়, তাহলে **Settings**-এ গিয়ে আপনার ব্রাউজার বা ফাইল ম্যানেজারের জন্য অনুমতি চালু করে ফিরে আসুন।
-4. **Install** বাটনে ট্যাপ করে ইনস্টল নিশ্চিত করুন (K.A.R.E.N. কখনোই নীরবে ইনস্টল হয় না)।
-5. অ্যাপ খুলে **Menu → Device Pairing** থেকে ডেস্কটপ অ্যাপের **Settings → Mobile Connect** QR কোড স্ক্যান করুন।
+1. [GitHub Releases](https://github.com/KarenxAi/Karen-Mobile-App/releases/latest) পেজ থেকে **`karen-mobile-v0.2.0.apk`** এবং **`karen-mobile-v0.2.0.apk.sha256`** ডাউনলোড করুন।
+2. আপনার ফাইল ম্যানেজার থেকে APK ফাইলটিতে ট্যাপ করুন।
+3. Android যদি *"Allow from this source"* অনুমতি চায়, তবে তা চালু করে **Install** করুন।
+4. অ্যাপ খুলে ডেস্কটপের **Settings → Mobile Connect** QR কোড স্ক্যান করে পেয়ার করুন।
 
-### পরবর্তী Version কীভাবে Update করবেন?
-নতুন অফিসিয়াল APK ডাউনলোড করে (অথবা অ্যাপের **Menu → App Update → Check for Updates** ব্যবহার করে) আগের অ্যাপের **উপরেই** ইনস্টল করুন। একই অফিসিয়াল সার্টিফিকেট দিয়ে সাইন করা থাকলে আপনার অ্যাপের ডেটা ও পেয়ারিং সুরক্ষিত থাকবে।
+### পরবর্তী Version Update
+অ্যাপের **Menu → App Update → Check for Updates** থেকে অথবা নতুন অফিসিয়াল APK আগের অ্যাপের **উপরেই** ইনস্টল করুন — একই সার্টিফিকেট থাকলে আপনার ডেটা ও পেয়ারিং সুরক্ষিত থাকবে।
 
-### Install বা Update ব্যর্থ হলে কী করবেন?
-- Signature mismatch দেখলে কখনোই সতর্কবার্তা এড়িয়ে যাবেন না — অফিসিয়াল [Releases](https://github.com/KarenxAi/Karen-Mobile-App/releases) পেজ থেকে APK পুনরায় ডাউনলোড করে SHA-256 চেকসাম মিলিয়ে নিন।
-- অযথা পুরোনো অ্যাপ **uninstall** করবেন না, কারণ এতে অ্যাপের ডেটা মুছে যেতে পারে।
-
-সম্পূর্ণ বাংলা ও ইংরেজি নির্দেশিকা: **[INSTALL.md](INSTALL.md)**  
-নিরাপত্তা নীতি: **[SECURITY.md](SECURITY.md)** | পরিবর্তন তালিকা: **[CHANGELOG.md](CHANGELOG.md)**
+বিস্তারিত: **[INSTALL.md](INSTALL.md)** | নিরাপত্তা: **[SECURITY.md](SECURITY.md)** | পরিবর্তন তালিকা: **[CHANGELOG.md](CHANGELOG.md)**
